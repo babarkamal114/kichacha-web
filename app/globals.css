@@ -1,8 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafe;
+  --foreground: #0f0a1a;
+  --kichacha-primary: #9333ea;
+  --kichacha-primary-dark: #7928ca;
+  --kichacha-primary-light: rgba(147, 51, 234, 0.12);
+  --kichacha-secondary: #441d3e;
+  --kichacha-text: #64607a;
+  --kichacha-text-secondary: #9993a8;
+  --kichacha-border: rgba(147, 51, 234, 0.08);
+  --kichacha-surface: #ffffff;
+  --kichacha-surface-raised: #ffffff;
+  --kichacha-radius: 14px;
+  --kichacha-radius-md: 18px;
+  --kichacha-radius-lg: 24px;
+  --kichacha-container: 1180px;
+  --kichacha-gradient: linear-gradient(135deg, #9333ea 0%, #7928ca 50%, #4f46e5 100%);
+  --kichacha-gradient-subtle: linear-gradient(135deg, rgba(147, 51, 234, 0.06) 0%, rgba(79, 70, 229, 0.04) 100%);
+  --kichacha-shadow-sm: 0 1px 3px rgba(15, 10, 26, 0.04), 0 1px 2px rgba(15, 10, 26, 0.02);
+  --kichacha-shadow: 0 4px 16px rgba(15, 10, 26, 0.05), 0 1px 3px rgba(15, 10, 26, 0.03);
+  --kichacha-shadow-lg: 0 12px 40px rgba(15, 10, 26, 0.08), 0 4px 12px rgba(147, 51, 234, 0.06);
+  --kichacha-shadow-glow: 0 8px 32px rgba(147, 51, 234, 0.18), 0 2px 8px rgba(147, 51, 234, 0.08);
 }
 
 @theme inline {
@@ -14,13 +33,208 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0c0a12;
+    --foreground: #f0ecf8;
+    --kichacha-text: #b8b0cc;
+    --kichacha-text-secondary: #7f7896;
+    --kichacha-border: rgba(147, 51, 234, 0.12);
+    --kichacha-surface: rgba(255, 255, 255, 0.03);
+    --kichacha-surface-raised: rgba(255, 255, 255, 0.05);
+    --kichacha-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --kichacha-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    --kichacha-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.3);
+    --kichacha-shadow-glow: 0 8px 32px rgba(147, 51, 234, 0.25);
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Container ─── */
+.kichacha-container {
+  width: min(100% - 2rem, var(--kichacha-container));
+  margin-inline: auto;
+}
+
+/* ─── Card ─── */
+.kichacha-card {
+  border: 1px solid var(--kichacha-border);
+  border-radius: var(--kichacha-radius-md);
+  background: var(--kichacha-surface);
+  box-shadow: var(--kichacha-shadow);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.kichacha-card-interactive {
+  border: 1px solid var(--kichacha-border);
+  border-radius: var(--kichacha-radius-md);
+  background: var(--kichacha-surface);
+  box-shadow: var(--kichacha-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.kichacha-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(147, 51, 234, 0.2);
+  box-shadow: var(--kichacha-shadow-lg);
+}
+
+/* ─── Input ─── */
+.kichacha-input {
+  width: 100%;
+  border-radius: var(--kichacha-radius);
+  border: 1.5px solid var(--kichacha-border);
+  background: var(--kichacha-surface-raised);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.kichacha-input::placeholder {
+  color: var(--kichacha-text-secondary);
+}
+.kichacha-input:focus {
+  border-color: var(--kichacha-primary);
+  box-shadow: 0 0 0 3px var(--kichacha-primary-light);
+}
+
+/* ─── Buttons ─── */
+.kichacha-button {
+  border-radius: var(--kichacha-radius);
+  background: var(--kichacha-gradient);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  cursor: pointer;
+}
+.kichacha-button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--kichacha-shadow-glow);
+}
+.kichacha-button:active {
+  transform: translateY(0);
+}
+.kichacha-button:focus-visible {
+  outline: 2px solid var(--kichacha-primary);
+  outline-offset: 2px;
+}
+.kichacha-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.kichacha-button-outline {
+  border-radius: var(--kichacha-radius);
+  border: 1.5px solid var(--kichacha-border);
+  background: transparent;
+  color: var(--foreground);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.kichacha-button-outline:hover {
+  border-color: var(--kichacha-primary);
+  color: var(--kichacha-primary);
+  background: var(--kichacha-primary-light);
+}
+
+.kichacha-button-ghost {
+  border: none;
+  background: transparent;
+  color: var(--kichacha-text);
+  font-weight: 500;
+  border-radius: var(--kichacha-radius);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.kichacha-button-ghost:hover {
+  background: var(--kichacha-gradient-subtle);
+  color: var(--kichacha-primary);
+}
+
+/* ─── Auth hero bg ─── */
+.kichacha-auth-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(147, 51, 234, 0.15), transparent),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(79, 70, 229, 0.1), transparent),
+    var(--background);
+  min-height: 100vh;
+}
+
+/* ─── Badge ─── */
+.kichacha-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.kichacha-badge-pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+.kichacha-badge-approved {
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+}
+.kichacha-badge-rejected {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+}
+
+/* ─── Stat card ─── */
+.kichacha-stat {
+  border-radius: var(--kichacha-radius-md);
+  padding: 1.25rem 1.5rem;
+  background: var(--kichacha-gradient-subtle);
+  border: 1px solid var(--kichacha-border);
+}
+
+/* ─── Decorative glow ─── */
+.kichacha-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.18), rgba(147, 51, 234, 0));
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+/* ─── Smooth fade-in ─── */
+@keyframes kichacha-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.kichacha-animate-in {
+  animation: kichacha-fade-up 0.5s ease-out both;
+}
+
+/* ─── Modal center scale-in ─── */
+@keyframes kichacha-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
