@@ -81,12 +81,6 @@ const faqs = [
   },
 ];
 
-const stats = [
-  { value: "120K+", label: "Active community" },
-  { value: "38M+", label: "Meaningful swipes" },
-  { value: "94%", label: "Safety-rated chats" },
-];
-
 export default function Home() {
   return (
     <div className="relative overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
@@ -109,14 +103,11 @@ export default function Home() {
             <a href="#faq" className="hover:text-[var(--foreground)]">
               FAQ
             </a>
-            <a href="/organizer/login" className="hover:text-[var(--foreground)]">
-              Organizer Portal
-            </a>
-            <a href="/admin/login" className="hover:text-[var(--foreground)]">
-              Admin Portal
-            </a>
           </nav>
-          <GradientButton label="Get the app" href="#download" />
+          <div className="flex items-center gap-3">
+            <GradientButton label="Organizer Portal" href="/organizer/login" />
+            <GradientButton label="Get the app" href="#download" />
+          </div>
         </div>
       </header>
       <main>
@@ -136,14 +127,6 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap gap-4">
                 <GradientButton label="Start Matching" href="#download" />
                 <GradientButton label="View Experience" href="#features" secondary />
-              </div>
-              <div className="mt-9 grid grid-cols-3 gap-3">
-                {stats.map((item) => (
-                  <div key={item.value} className="kichacha-card p-4">
-                    <p className="text-xl font-semibold md:text-2xl">{item.value}</p>
-                    <p className="mt-1 text-xs text-[var(--kichacha-text)]">{item.label}</p>
-                  </div>
-                ))}
               </div>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 md:justify-items-end">
@@ -293,7 +276,16 @@ export default function Home() {
             </div>
           </div>
           <p className="mt-10 border-t border-[var(--kichacha-border)] pt-6 text-center text-xs text-[var(--kichacha-text)]">
-            © {new Date().getFullYear()} Kichacha. All rights reserved.
+            © {new Date().getFullYear()} Kichacha. All rights reserved. Built by{" "}
+            <a
+              href="https://devbeam.co.uk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--foreground)] hover:underline"
+            >
+              Devbeam
+            </a>
+            .
           </p>
         </div>
       </footer>
