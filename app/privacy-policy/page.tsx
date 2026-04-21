@@ -253,8 +253,9 @@ export default function PrivacyPolicyPage() {
         {/* Footer */}
         <footer className="mt-12 border-t border-[var(--kichacha-border)] pt-6 text-center text-xs text-[var(--kichacha-text-secondary)]">
           <p>&copy; {new Date().getFullYear()} Kichacha. All rights reserved.</p>
-          <div className="mt-2 flex items-center justify-center gap-4">
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
             <Link href="/terms" className="hover:text-[var(--kichacha-primary)] hover:underline">Terms of Service</Link>
+            <Link href="/child-safety-standards" className="hover:text-[var(--kichacha-primary)] hover:underline">Child Safety Standards</Link>
             <Link href="/account-deletion" className="hover:text-[var(--kichacha-primary)] hover:underline">Delete Account</Link>
           </div>
         </footer>
