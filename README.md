@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kichacha Web
 
-## Getting Started
+Marketing site, organizer portal, and public **Support** page (`/support`).
 
-First, run the development server:
+## Environment
+
+Copy `.env.example` to `.env.local`:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set the Railway backend URL:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_API_BASE_URL=https://kichacha-backend-production.up.railway.app
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Production (Vercel/hosting):** add the same `NEXT_PUBLIC_API_BASE_URL` in your hosting dashboard, then redeploy.
 
-## Learn More
+## Railway CORS (required for /support)
 
-To learn more about Next.js, take a look at the following resources:
+On Railway, set `CORS_ORIGINS` on the backend to include your web origins, for example:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+CORS_ORIGINS=http://localhost:3000,https://kichacha.com,https://www.kichacha.com
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Redeploy the backend after updating.
 
-## Deploy on Vercel
+## Run locally
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000/support](http://localhost:3000/support) to test support tickets.
+
+## Support API
+
+The support page calls:
+
+- `POST /support/tickets` — create ticket
+- `GET /support/tickets/:ticketNumber?email=` — check status
+
+Ensure the `support_tickets` migration has been applied to Supabase.

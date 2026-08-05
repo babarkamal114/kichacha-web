@@ -1,3 +1,4 @@
+import Link from "next/link";
 import FaqItem from "@/components/landing/FaqItem";
 import FeatureCard from "@/components/landing/FeatureCard";
 import GradientButton from "@/components/landing/GradientButton";
@@ -260,17 +261,39 @@ export default function Home() {
               <div>
                 <p className="font-semibold">Company</p>
                 <ul className="mt-3 space-y-2 text-[var(--kichacha-text)]">
-                  <li>About</li>
-                  <li>Blog</li>
-                  <li>Contact</li>
+                  <li>
+                    <Link href="/support" className="hover:text-[var(--foreground)]">
+                      Support
+                    </Link>
+                  </li>
+                  <li>
+                    <a
+                      href="mailto:support@kichacha.com"
+                      className="hover:text-[var(--foreground)]"
+                    >
+                      Contact
+                    </a>
+                  </li>
                 </ul>
               </div>
               <div>
                 <p className="font-semibold">Legal</p>
                 <ul className="mt-3 space-y-2 text-[var(--kichacha-text)]">
-                  <li>Privacy</li>
-                  <li>Terms</li>
-                  <li>Community Guidelines</li>
+                  <li>
+                    <Link href="/privacy-policy" className="hover:text-[var(--foreground)]">
+                      Privacy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/terms" className="hover:text-[var(--foreground)]">
+                      Terms
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/child-safety-standards" className="hover:text-[var(--foreground)]">
+                      Community Guidelines
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
