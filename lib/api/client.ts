@@ -6,25 +6,54 @@ import type {
   EventItem,
   OrganizerSignupPayload,
 } from "@/lib/types/organizer";
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
-
-function normalizeBaseUrl(baseUrl: string): string {
-  const trimmed = baseUrl.trim();
-  if (!trimmed) return "";
-  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-    return trimmed.replace(/\/+$/, "");
-  }
-  return `https://${trimmed.replace(/\/+$/, "")}`;
-}
+import type {
+  CreateSupportTicketPayload,
+  CreateSupportTicketResponse,
+  SupportTicketStatus,
+} from "@/lib/types/support";
+import { getBackendApiBaseUrl } from "@/lib/config/api";
 
 function resolveApiUrl(path: string): string {
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
-  const normalizedBaseUrl = normalizeBaseUrl(API_BASE_URL);
-  if (!normalizedBaseUrl) {
-    throw new Error("Missing NEXT_PUBLIC_API_BASE_URL");
+  return `${getBackendApiBaseUrl()}${cleanPath}`;
+}
+
+async function parseResponseBody(responseBody: string): Promise<Record<string, unknown> | null> {
+  if (!responseBody) return null;
+  try {
+    return JSON.parse(responseBody) as Record<string, unknown>;
+  } catch {
+    return null;
   }
-  return `${normalizedBaseUrl}${cleanPath}`;
+}
+
+/** Same-origin requests — avoids browser CORS to Railway. */
+async function webApiRequest<T>(
+  path: string,
+  options: RequestInit = {}
+): Promise<T> {
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  const headers = new Headers(options.headers);
+  if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+
+  const response = await fetch(cleanPath, {
+    ...options,
+    headers,
+    cache: "no-store",
+  });
+
+  const responseBody = await response.text();
+  const parsed = await parseResponseBody(responseBody);
+
+  if (!response.ok) {
+    const message =
+      (parsed?.message as string | undefined) ??
+      (parsed?.error as string | undefined) ??
+      `Request failed (${response.status})`;
+    throw new Error(message);
+  }
+
+  return (parsed as T) ?? ({} as T);
 }
 
 async function apiRequest<T>(
@@ -43,13 +72,13 @@ async function apiRequest<T>(
   });
 
   const responseBody = await response.text();
-  const parsed = responseBody ? (JSON.parse(responseBody) as Record<string, unknown>) : null;
+  const parsed = await parseResponseBody(responseBody);
 
   if (!response.ok) {
     const message =
       (parsed?.message as string | undefined) ??
       (parsed?.error as string | undefined) ??
-      "Request failed";
+      `Request failed (${response.status})`;
     throw new Error(message);
   }
 
@@ -157,5 +186,25 @@ export async function deleteAccount(
     "/auth/account",
     { method: "DELETE" },
     token
+  );
+}
+
+export async function createSupportTicket(
+  payload: CreateSupportTicketPayload
+): Promise<CreateSupportTicketResponse> {
+  return webApiRequest<CreateSupportTicketResponse>("/api/support/tickets", {
+    method: "POST",
+    body: JSON.stringify({ ...payload, source: payload.source ?? "web" }),
+  });
+}
+
+export async function getSupportTicketStatus(
+  ticketNumber: string,
+  email: string
+): Promise<SupportTicketStatus> {
+  const params = new URLSearchParams({ email });
+  return webApiRequest<SupportTicketStatus>(
+    `/api/support/tickets/${encodeURIComponent(ticketNumber.trim())}?${params.toString()}`,
+    { method: "GET" }
   );
 }
