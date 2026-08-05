@@ -11,11 +11,49 @@ import type {
   CreateSupportTicketResponse,
   SupportTicketStatus,
 } from "@/lib/types/support";
-import { getApiBaseUrl } from "@/lib/config/api";
+import { getBackendApiBaseUrl } from "@/lib/config/api";
 
 function resolveApiUrl(path: string): string {
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
-  return `${getApiBaseUrl()}${cleanPath}`;
+  return `${getBackendApiBaseUrl()}${cleanPath}`;
+}
+
+async function parseResponseBody(responseBody: string): Promise<Record<string, unknown> | null> {
+  if (!responseBody) return null;
+  try {
+    return JSON.parse(responseBody) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+/** Same-origin requests — avoids browser CORS to Railway. */
+async function webApiRequest<T>(
+  path: string,
+  options: RequestInit = {}
+): Promise<T> {
+  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+  const headers = new Headers(options.headers);
+  if (!headers.has("Content-Type")) headers.set("Content-Type", "application/json");
+
+  const response = await fetch(cleanPath, {
+    ...options,
+    headers,
+    cache: "no-store",
+  });
+
+  const responseBody = await response.text();
+  const parsed = await parseResponseBody(responseBody);
+
+  if (!response.ok) {
+    const message =
+      (parsed?.message as string | undefined) ??
+      (parsed?.error as string | undefined) ??
+      `Request failed (${response.status})`;
+    throw new Error(message);
+  }
+
+  return (parsed as T) ?? ({} as T);
 }
 
 async function apiRequest<T>(
@@ -34,14 +72,7 @@ async function apiRequest<T>(
   });
 
   const responseBody = await response.text();
-  let parsed: Record<string, unknown> | null = null;
-  if (responseBody) {
-    try {
-      parsed = JSON.parse(responseBody) as Record<string, unknown>;
-    } catch {
-      parsed = null;
-    }
-  }
+  const parsed = await parseResponseBody(responseBody);
 
   if (!response.ok) {
     const message =
@@ -161,7 +192,7 @@ export async function deleteAccount(
 export async function createSupportTicket(
   payload: CreateSupportTicketPayload
 ): Promise<CreateSupportTicketResponse> {
-  return apiRequest<CreateSupportTicketResponse>("/support/tickets", {
+  return webApiRequest<CreateSupportTicketResponse>("/api/support/tickets", {
     method: "POST",
     body: JSON.stringify({ ...payload, source: payload.source ?? "web" }),
   });
@@ -172,8 +203,8 @@ export async function getSupportTicketStatus(
   email: string
 ): Promise<SupportTicketStatus> {
   const params = new URLSearchParams({ email });
-  return apiRequest<SupportTicketStatus>(
-    `/support/tickets/${encodeURIComponent(ticketNumber.trim())}?${params.toString()}`,
+  return webApiRequest<SupportTicketStatus>(
+    `/api/support/tickets/${encodeURIComponent(ticketNumber.trim())}?${params.toString()}`,
     { method: "GET" }
   );
 }

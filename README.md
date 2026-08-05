@@ -39,9 +39,9 @@ Open [http://localhost:3000/support](http://localhost:3000/support) to test supp
 
 ## Support API
 
-The support page calls:
+The support page calls same-origin Next.js routes (no browser CORS):
 
-- `POST /support/tickets` — create ticket
-- `GET /support/tickets/:ticketNumber?email=` — check status
+- `POST /api/support/tickets` → proxies to Railway
+- `GET /api/support/tickets/:ticketNumber?email=` → proxies to Railway
 
 Ensure the `support_tickets` migration has been applied to Supabase.

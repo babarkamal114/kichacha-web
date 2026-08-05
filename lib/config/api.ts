@@ -12,11 +12,12 @@ export function normalizeApiBaseUrl(baseUrl: string): string {
 }
 
 /**
- * Web app API base URL.
- * Set NEXT_PUBLIC_API_BASE_URL in .env.local (dev) and hosting env (production).
+ * Backend API base URL (Railway). Used by Next.js API route proxies and organizer client calls.
  */
-export function getApiBaseUrl(): string {
-  const fromEnv = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+export function getBackendApiBaseUrl(): string {
+  const fromEnv =
+    process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ||
+    process.env.API_BASE_URL?.trim();
   if (fromEnv) {
     return normalizeApiBaseUrl(fromEnv);
   }
@@ -26,4 +27,9 @@ export function getApiBaseUrl(): string {
   throw new Error(
     "Missing NEXT_PUBLIC_API_BASE_URL. Copy .env.example to .env.local and set your Railway API URL."
   );
+}
+
+/** @deprecated Use getBackendApiBaseUrl */
+export function getApiBaseUrl(): string {
+  return getBackendApiBaseUrl();
 }
